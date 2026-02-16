@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>AFTER ROLEPLAY</title>
+
+<style>
+html,body{
+width:100%;
+height:100%;
+margin:0;
+font-family:Arial,sans-serif;
+background:#000;
+overflow:hidden;
+}
+
+/* LOADING */
+#loading{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+z-index:10;
+}
+
+#loading h1{
+letter-spacing:5px;
+font-size:34px;
+}
+
+#progress{
+margin-top:10px;
+font-size:20px;
+}
+
+/* APP */
+#app{
+display:none;
+width:100%;
+height:100%;
+background:
+linear-gradient(180deg,#111,#000),
+url("https://upload.wikimedia.org/wikipedia/commons/5/57/Los_Angeles_Skyline_Mountains2.jpg");
+background-size:cover;
+background-position:center;
+}
+
+/* HEADER */
+header{
+color:white;
+text-align:center;
+padding:15px;
+font-size:26px;
+letter-spacing:4px;
+}
+
+/* TELAS */
+.screen{
+display:none;
+height:85%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+gap:20px;
+}
+
+.active{
+display:flex;
+animation:fade .4s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* INPUT */
+input{
+padding:12px;
+border-radius:8px;
+border:none;
+width:240px;
+}
+
+/* BOTÕES */
+button{
+padding:12px 30px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* LOJA */
+.store{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+width:92%;
+max-width:520px;
+}
+
+.card{
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(6px);
+padding:18px;
+border-radius:14px;
+color:white;
+text-align:center;
+transition:.2s;
+}
+
+.card:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,.3);
+}
+
+.item{
+font-size:18px;
+font-weight:bold;
+}
+
+.desc{
+font-size:12px;
+opacity:.8;
+margin:6px 0;
+}
+
+.buy{
+margin-top:10px;
+width:100%;
+padding:10px;
+border-radius:8px;
+border:none;
+font-weight:bold;
+background:white;
+}
+
+.voltar{
+margin-top:20px;
+background:white;
+padding:10px 25px;
+border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+<h1>AFTER ROLEPLAY</h1>
+<div id="progress">0%</div>
+</div>
+
+<div id="app">
+
+<header>AFTER ROLEPLAY</header>
+
+<div id="nome" class="screen active">
+<input id="player" placeholder="Nome do personagem">
+<button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="loja" class="screen">
+
+<div class="store">
+
+<div class="card">
+<div class="item">🛠 Kit Reparo</div>
+<div class="desc">Reparo de veículos</div>
+<button class="buy" onclick="buy('Kit Reparo')">Comprar</button>
+</div>
+
+<div class="card">
+<div class="item">⛽ Galão</div>
+<div class="desc">Combustível extra</div>
+<button class="buy" onclick="buy('Galão Gasolina')">Comprar</button>
+</div>
+
+<div class="card">
+<div class="item">🍔 Lanches</div>
+<div class="desc">Recupera vida</div>
+<button class="buy" onclick="buy('Lanches')">Comprar</button>
+</div>
+
+<div class="card">
+<div class="item">📻 Rádio</div>
+<div class="desc">Comunicação RP</div>
+<button class="buy" onclick="buy('Rádio')">Comprar</button>
+</div>
+
+<div class="card">
+<div class="item">📱 Celular</div>
+<div class="desc">Sistema telefônico</div>
+<button class="buy" onclick="buy('Celular')">Comprar</button>
+</div>
+
+</div>
+
+<button class="voltar" onclick="voltar()">Voltar</button>
+
+</div>
+
+</div>
+
+<script>
+
+const webhook="https://discord.com/api/webhooks/1472767693097537640/Ka9CkmZS31CzU2khrwQHb8UVTP6qw8c9GhQd4-kcFTmHsAw7QxHlF5zFBY72sWSoVnlQ";
+
+let p=0;
+let load=setInterval(()=>{
+p++;
+progress.innerText=p+"%";
+if(p>=100){
+clearInterval(load);
+loading.style.display="none";
+app.style.display="block";
+}
+},30);
+
+function entrar(){
+if(!player.value)return alert("Digite o nome do personagem");
+nome.classList.remove("active");
+loja.classList.add("active");
+}
+
+function voltar(){
+loja.classList.remove("active");
+nome.classList.add("active");
+}
+
+function buy(item){
+
+fetch(webhook,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+embeds:[{
+title:"🛒 Nova Compra",
+color:16777215,
+fields:[
+{name:"👤 Jogador",value:player.value},
+{name:"📦 Item",value:item}
+],
+footer:{text:"AFTER ROLEPLAY • Loja 24/7"}
+}]
+})
+});
+
+alert("Compra enviada!");
+
+}
+
+</script>
+
+</body>
+</html>
